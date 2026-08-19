@@ -10,7 +10,7 @@
   "minNode": 2000,
 
   "disconnectFirst": true,
-  "modes": ["DMR", "YSF", "NXDN", "P25", "DSTAR", "M17"],
+  "modes": ["DMR", "YSF", "NXDN", "P25", "STFU"],
 
   "delays": {
     "afterDisconnect": 750,
