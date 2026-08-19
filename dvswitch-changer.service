@@ -1,0 +1,26 @@
+[Unit]
+Description=DVSwitch Changer web panel
+Documentation=file:/opt/dvswitch-changer/README.md
+After=network-online.target asterisk.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# asterisk -rx needs root (or membership in the asterisk group).
+User=root
+WorkingDirectory=/opt/dvswitch-changer
+ExecStart=/bin/node /opt/dvswitch-changer/server.js
+Restart=on-failure
+RestartSec=5
+StateDirectory=allnode
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=dvswitch-changer
+
+# Modest hardening. The service still needs to exec asterisk and DVSwitch.sh.
+NoNewPrivileges=false
+ProtectHome=read-only
+PrivateTmp=false
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+{
+  "name": "dvswitch-changer",
+  "version": "2.0.0",
+  "description": "Web and CLI link changer for AllStar / EchoLink / DVSwitch (DMR, YSF, NXDN, P25, D-STAR, M17) nodes",
+  "main": "index.js",
+  "bin": { "dvswitch-changer": "bin/dvswitch-changer.js" },
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {}
+}

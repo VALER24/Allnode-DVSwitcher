@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#6f6a62">
+<title>DVSwitch Changer</title>
+<link rel="stylesheet" href="/panel.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='2' fill='%23191b1c'/><circle cx='8' cy='8' r='3.2' fill='%23ffb13b'/></svg>">
+</head>
+<body>
+
+<div id="banner" hidden></div>
+
+<main class="panel">
+
+  <header class="panel-head">
+    <h1 class="brand">DVSwitch <span>Changer</span></h1>
+    <div class="head-meta" id="nodeMeta">reading rpt.conf&hellip;</div>
+  </header>
+
+  <!-- readout ------------------------------------------------------------ -->
+  <section class="bay" aria-labelledby="lg-status">
+    <h2 class="legend" id="lg-status">Status</h2>
+    <div class="readout">
+      <div class="readout-top">
+        <span class="lamp" id="lamp" aria-hidden="true"></span>
+        <span class="state" id="stateText">Checking</span>
+      </div>
+      <div class="readout-main idle" id="readout" role="status" aria-live="polite">&mdash;</div>
+      <div class="readout-sub" id="readoutSub"></div>
+    </div>
+  </section>
+
+  <!-- link type ---------------------------------------------------------- -->
+  <section class="bay" aria-labelledby="lg-type">
+    <h2 class="legend" id="lg-type">Link type</h2>
+    <div class="switchrow" id="typeRow" role="group" aria-label="Link type"></div>
+  </section>
+
+  <!-- target ------------------------------------------------------------- -->
+  <section class="bay" aria-labelledby="lg-target">
+    <h2 class="legend" id="lg-target"><span id="targetLegend">Target</span></h2>
+    <div class="entry">
+      <input class="field" id="target" inputmode="numeric" autocomplete="off"
+             autocapitalize="characters" spellcheck="false" placeholder="node number"
+             aria-label="Target node, talkgroup or reflector">
+      <button class="act go" id="btnConnect">Connect</button>
+      <button class="act" id="btnDisconnect">Disconnect</button>
+    </div>
+
+    <label class="toggle" for="dcFirst">
+      <input type="checkbox" id="dcFirst">
+      <span class="tick" aria-hidden="true">&#10003;</span>
+      Drop existing links first
+    </label>
+    <p class="hint">Sends <code>ilink6</code> and a DVSwitch disconnect before connecting, so you land on one link instead of stacking them.</p>
+  </section>
+
+  <!-- memory channels ---------------------------------------------------- -->
+  <section class="bay" aria-labelledby="lg-mem">
+    <h2 class="legend" id="lg-mem">Memory channels</h2>
+    <div class="mem" id="memRow"></div>
+    <p class="empty" id="memEmpty" hidden>No channels stored. Set a link type and target above, then press Store.</p>
+    <div class="entry" style="margin-top:10px">
+      <input class="field" id="memName" maxlength="24" autocomplete="off" spellcheck="false"
+             placeholder="channel name" aria-label="Memory channel name"
+             style="font-size:14px;font-family:var(--sans);font-weight:600">
+      <button class="act" id="btnStore">Store</button>
+    </div>
+  </section>
+
+  <!-- all off ------------------------------------------------------------ -->
+  <section class="bay">
+    <button class="act stop" id="btnAllOff" style="width:100%">Disconnect everything</button>
+  </section>
+
+  <!-- log ---------------------------------------------------------------- -->
+  <section class="bay" aria-labelledby="lg-log">
+    <h2 class="legend" id="lg-log">Commands sent</h2>
+    <div class="log" id="log" role="log" aria-live="off" tabindex="0"></div>
+  </section>
+
+</main>
+
+<div class="foot">
+  <span id="footHost"></span>
+  <span id="footConf"></span>
+</div>
+
+<div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

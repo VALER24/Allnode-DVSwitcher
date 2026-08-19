@@ -1,0 +1,39 @@
+{
+  "rptConf": "/etc/asterisk/rpt.conf",
+  "asterisk": "/usr/sbin/asterisk",
+  "dvswitchScript": "/opt/MMDVM_Bridge/DVSwitch.sh",
+
+  "dvswitchArgStyle": "bare",
+
+  "node": null,
+  "bridgeNode": null,
+  "minNode": 2000,
+
+  "disconnectFirst": true,
+  "modes": ["DMR", "YSF", "NXDN", "P25", "DSTAR", "M17"],
+
+  "delays": {
+    "afterDisconnect": 750,
+    "afterBridgeConnect": 1000,
+    "afterMode": 1500
+  },
+
+  "stateFile": "/var/lib/allnode/dvswitch-changer.json",
+  "timeout": 15000,
+
+  "web": {
+    "port": 8080,
+    "host": "0.0.0.0",
+    "auth": null,
+    "favoritesFile": "/var/lib/allnode/dvswitch-favorites.json",
+    "logLines": 300
+  },
+
+  "favorites": [
+    { "name": "Parrot",       "type": "digital",  "mode": "DMR",   "target": "9990" },
+    { "name": "TAC 310",      "type": "digital",  "mode": "DMR",   "target": "3100" },
+    { "name": "America Link", "type": "digital",  "mode": "YSF",   "target": "21493" },
+    { "name": "REF001C",      "type": "digital",  "mode": "DSTAR", "target": "REF001C" },
+    { "name": "Hub 40894",    "type": "allstar",  "target": "40894" }
+  ]
+}
