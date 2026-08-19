@@ -1,7 +1,7 @@
 # DVSwitch Changer
 
 Web panel on **port 8080** for changing what an ASL3 node is linked to — AllStar,
-EchoLink, and digital voice via DVSwitch (DMR, YSF, NXDN, P25, D-STAR, M17).
+EchoLink, and digital voice via DVSwitch (DMR, YSF, NXDN, P25).
 A CLI ships alongside it.
 
 **Zero dependencies.** Plain Node, no build step, no `npm install`, no web fonts —
